@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Image Editor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@400;600&family=Roboto&family=Montserrat&family=Lora&family=Oswald&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html">&larr; Back to Gallery</a>
+    </div>
+  </nav>
+
+  <div class="container my-3 d-flex flex-wrap gap-3 align-items-center">
+    <div>
+      <label for="font-select" class="form-label fw-semibold mb-1">Choose Font:</label>
+      <select id="font-select" class="form-select">
+        <option value="'Poppins', sans-serif" selected>Poppins</option>
+        <option value="'Roboto', sans-serif">Roboto</option>
+        <option value="'Montserrat', sans-serif">Montserrat</option>
+        <option value="'Lora', serif">Lora</option>
+        <option value="'Oswald', sans-serif">Oswald</option>
+        <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Segoe UI</option>
+        <option value="'Courier New', Courier, monospace">Courier New (Mono)</option>
+      </select>
+    </div>
+    <div>
+      <label for="font-size-select" class="form-label fw-semibold mb-1">Font Size:</label>
+      <select id="font-size-select" class="form-select">
+        <option value="2rem">Small</option>
+        <option value="2.5rem" selected>Medium</option>
+        <option value="3rem">Large</option>
+        <option value="3.5rem">X-Large</option>
+      </select>
+    </div>
+    <div>
+      <label for="font-color-select" class="form-label fw-semibold mb-1">Font Color:</label>
+      <input type="color" id="font-color-select" class="form-control form-control-color" value="#ffffff" title="Choose text color">
+    </div>
+    <div class="mt-4 mt-md-0">
+      <label for="compress-quality" class="form-label fw-semibold mb-1">Compression Quality:</label>
+      <select id="compress-quality" class="form-select d-inline w-auto mx-2">
+        <option value="0.9">High (Best Quality)</option>
+        <option value="0.7" selected>Medium</option>
+        <option value="0.5">Low</option>
+        <option value="0.3">Very Low (Smallest file)</option>
+      </select>
+      <button id="save-btn" class="btn btn-success px-4 py-2 me-2">Save</button>
+      <button id="compress-btn" class="btn btn-warning px-4 py-2 me-2">Compress</button>
+      <button id="print-btn" class="btn btn-primary px-4 py-2">Print</button>
+    </div>
+  </div>
+
+  <div id="editor-container">
+    <img id="main-img" src="" alt="Your editable image" />
+    <div id="text-overlay" contenteditable="true" data-placeholder="Type your message here... (e.g. 'Happy Birthday, Alex! 🎉')">Your Text Here</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

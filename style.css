@@ -1,0 +1,139 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow-y: auto;
+  background-color: #f9fafb;
+  font-family: 'Poppins', sans-serif;
+}
+
+.navbar {
+  font-family: 'Poppins', sans-serif;
+}
+
+.container {
+  max-width: 960px;
+}
+
+/* Card hover effect */
+.card-img-top {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card:hover .card-img-top,
+.card:focus .card-img-top {
+  transform: scale(1.03) rotate(-2deg);
+  box-shadow: 0 8px 32px rgba(52,52,52,0.09);
+}
+
+#editor-container {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  height: 70vh;
+  margin: 0 auto 2rem auto;
+  overflow: hidden;
+  background-color: #000;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+#main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  border-radius: 10px;
+  display: block;
+}
+
+#text-overlay {
+  position: absolute;
+  min-width: 120px;
+  min-height: 40px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.75);
+  outline: none;
+  cursor: move;
+  user-select: text;
+  background: transparent;
+  border-radius: 4px;
+  padding: 0 8px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  transition: font-family 0.3s ease;
+  z-index: 3;
+}
+
+#text-overlay[data-placeholder]:empty:before {
+  content: attr(data-placeholder);
+  color: #b8b8b8;
+  font-style: italic;
+  pointer-events: none;
+}
+
+#text-overlay:empty:before {
+  content: attr(data-placeholder);
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+  pointer-events: none;
+}
+
+#text-overlay.editing, #text-overlay:focus {
+  outline: 2px dashed #007bff;
+  background: rgba(0,0,0,0.05);
+  cursor: text;
+}
+
+#editor-container:hover #text-overlay:not(:focus) {
+  outline: 2px dashed #007bff;
+  background: rgba(0,0,0,0.05);
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 0;
+  }
+  #save-btn, #print-btn, #compress-btn, #compress-quality,
+  .navbar,
+  .container {
+    display: none !important;
+  }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+  #editor-container {
+    height: 100vh !important;
+    width: 100vw !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    position: fixed !important;
+    top: 0; left: 0;
+  }
+  #main-img {
+    width: 100vw !important;
+    height: 100vh !important;
+    object-fit: contain !important;
+    border-radius: 0 !important;
+    display: block !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 1 !important;
+    background: black !important;
+  }
+  #text-overlay {
+    font-size: 3rem !important;
+    z-index: 2 !important;
+  }
+}
