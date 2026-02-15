@@ -11,14 +11,15 @@
 <body>
   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
     <div class="container">
-      <a class="navbar-brand fw-bold fs-4" href="#">Image Editor</a>
+      <a class="navbar-brand fw-bold fs-4" href="index.html">Image Editor</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
         aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse justify-content-end" id="navMenu">
         <ul class="navbar-nav mb-2 mb-lg-0 fs-5">
-          <li class="nav-item"><a href="#" class="nav-link active">Gallery</a></li>
+          <li class="nav-item"><a href="index.html" class="nav-link active" aria-current="page">Gallery</a></li>
+          <li class="nav-item"><a href="problem.html" class="nav-link">Problem</a></li>
         </ul>
       </div>
     </div>
@@ -157,5 +158,6 @@
       window.location.href = `editor.html?img=${encodeURIComponent(imgSrc)}`;
     }
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
