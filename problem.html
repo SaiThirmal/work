@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Floor & Ceil in Sorted Array</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="problem.css" />
+</head>
+<body class="fc-page">
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">UI Demos</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="problem.html">Problem</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="fc-hero border-bottom">
+    <div class="container py-5">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="badge text-bg-primary fc-badge">Binary Search</span>
+            <span class="badge text-bg-light border text-body-secondary fc-badge">O(log N)</span>
+            <span class="badge text-bg-light border text-body-secondary fc-badge">O(1)</span>
+          </div>
+          <h1 class="display-6 fw-bold mb-2">Find Floor &amp; Ceil of <span class="text-primary">K</span> in a Sorted Array</h1>
+          <p class="text-body-secondary mb-0">
+            Given a sorted array <span class="fw-semibold">arr</span> of size <span class="fw-semibold">N</span> and an integer <span class="fw-semibold">K</span>,
+            return the <span class="fw-semibold">floor</span> (largest value ≤ K) and <span class="fw-semibold">ceil</span> (smallest value ≥ K).
+            If one does not exist, return <span class="fw-semibold">-1</span> for it.
+          </p>
+        </div>
+        <div class="fc-hero-card card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <div class="fw-semibold">Quick Facts</div>
+              <span class="text-body-secondary small">Constraints</span>
+            </div>
+            <ul class="list-unstyled mb-0 small text-body-secondary">
+              <li class="d-flex justify-content-between gap-3"><span>N</span><span>1 ≤ N ≤ 10<sup>4</sup></span></li>
+              <li class="d-flex justify-content-between gap-3"><span>arr[i], K</span><span>1 ≤ arr[i], K ≤ 10<sup>5</sup></span></li>
+              <li class="d-flex justify-content-between gap-3"><span>Array</span><span>Sorted (non-decreasing)</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <div class="row g-4">
+      <div class="col-12 col-lg-8">
+        <section class="card shadow-sm border-0 mb-4">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold mb-3">Description</h2>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <div class="fc-callout fc-callout-floor">
+                  <div class="fw-semibold mb-1">Floor of K</div>
+                  <div class="text-body-secondary small">Greatest element in <span class="fw-semibold">arr</span> that is <span class="fw-semibold">≤ K</span>.</div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="fc-callout fc-callout-ceil">
+                  <div class="fw-semibold mb-1">Ceil of K</div>
+                  <div class="text-body-secondary small">Smallest element in <span class="fw-semibold">arr</span> that is <span class="fw-semibold">≥ K</span>.</div>
+                </div>
+              </div>
+            </div>
+            <hr class="my-4" />
+            <h3 class="h6 fw-bold mb-2">Your Task</h3>
+            <ul class="mb-0 text-body-secondary">
+              <li>Complete <span class="fw-semibold">arrayFloor</span> and <span class="fw-semibold">arrayCeil</span> functions.</li>
+              <li>Each takes <span class="fw-semibold">N</span>, <span class="fw-semibold">K</span>, and the sorted array <span class="fw-semibold">arr</span>.</li>
+              <li>Return integers representing the floor and ceil values of <span class="fw-semibold">K</span> in <span class="fw-semibold">arr</span>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card shadow-sm border-0 mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <h2 class="h5 fw-bold mb-0">Examples</h2>
+              <span class="badge text-bg-light border text-body-secondary">Output format: <span class="fw-semibold">floor ceil</span></span>
+            </div>
+
+            <div class="fc-example card border-0 mb-3">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div class="fw-semibold">Example 1</div>
+                  <span class="text-body-secondary small">K is between 10 and 15</span>
+                </div>
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <div class="fc-code-label">Input</div>
+                    <pre class="fc-code"><code>5 12
+5 10 15 20 25</code></pre>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="fc-code-label">Output</div>
+                    <pre class="fc-code"><code>10 15</code></pre>
+                  </div>
+                </div>
+                <div class="mt-2 text-body-secondary small">
+                  The floor and ceiling of <span class="fw-semibold">K = 12</span> are <span class="fw-semibold">10</span> and <span class="fw-semibold">15</span>, respectively.
+                </div>
+              </div>
+            </div>
+
+            <div class="fc-example card border-0">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div class="fw-semibold">Example 2</div>
+                  <span class="text-body-secondary small">No value ≥ K</span>
+                </div>
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <div class="fc-code-label">Input</div>
+                    <pre class="fc-code"><code>5 7
+1 2 4 5 6</code></pre>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="fc-code-label">Output</div>
+                    <pre class="fc-code"><code>6 -1</code></pre>
+                  </div>
+                </div>
+                <div class="mt-2 text-body-secondary small">
+                  The floor and ceiling of <span class="fw-semibold">K = 7</span> are <span class="fw-semibold">6</span> and <span class="fw-semibold">-1</span> (no element is ≥ 7), respectively.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card shadow-sm border-0">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold mb-3">Input / Output Format</h2>
+            <div class="row g-4">
+              <div class="col-12 col-md-6">
+                <div class="fw-semibold mb-2">Input</div>
+                <ul class="text-body-secondary mb-0">
+                  <li>First line contains two integers <span class="fw-semibold">N</span> and <span class="fw-semibold">K</span>.</li>
+                  <li>Second line contains <span class="fw-semibold">N</span> space-separated integers for <span class="fw-semibold">arr</span>.</li>
+                </ul>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="fw-semibold mb-2">Output</div>
+                <ul class="text-body-secondary mb-0">
+                  <li>Print two integers: <span class="fw-semibold">floor</span> and <span class="fw-semibold">ceil</span> of <span class="fw-semibold">K</span> in <span class="fw-semibold">arr</span>.</li>
+                  <li>If floor/ceil doesn’t exist, print <span class="fw-semibold">-1</span> for that value.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <div class="position-sticky" style="top: 92px;">
+          <section class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+              <h2 class="h6 fw-bold mb-3">Try it (Optional)</h2>
+              <label for="fc-k" class="form-label small text-body-secondary mb-1">K</label>
+              <input id="fc-k" class="form-control mb-2" type="number" value="12" min="1" />
+
+              <label for="fc-arr" class="form-label small text-body-secondary mb-1">Sorted Array (space-separated)</label>
+              <input id="fc-arr" class="form-control mb-3" type="text" value="5 10 15 20 25" />
+
+              <div class="d-grid gap-2">
+                <button id="fc-run" class="btn btn-primary">Compute Floor &amp; Ceil</button>
+              </div>
+
+              <div class="mt-3">
+                <div class="fc-code-label">Result</div>
+                <pre class="fc-code mb-0"><code id="fc-result" aria-live="polite">10 15</code></pre>
+                <div id="fc-error" class="text-danger small mt-2 d-none"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card shadow-sm border-0">
+            <div class="card-body p-4">
+              <h2 class="h6 fw-bold mb-3">Binary Search Hint</h2>
+              <p class="text-body-secondary small mb-2">
+                Use binary search to find:
+              </p>
+              <ul class="text-body-secondary small mb-0">
+                <li>Rightmost index where <span class="fw-semibold">arr[i] ≤ K</span> → floor</li>
+                <li>Leftmost index where <span class="fw-semibold">arr[i] ≥ K</span> → ceil</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-top py-4">
+    <div class="container text-center text-body-secondary small">
+      Built with HTML, CSS &amp; Bootstrap.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const kInput = document.getElementById("fc-k");
+      const arrInput = document.getElementById("fc-arr");
+      const runBtn = document.getElementById("fc-run");
+      const resultEl = document.getElementById("fc-result");
+      const errorEl = document.getElementById("fc-error");
+
+      function parseArr(value) {
+        const tokens = value.trim().split(/\s+/).filter(Boolean);
+        const nums = tokens.map((t) => Number(t));
+        if (!nums.length) throw new Error("Please enter at least one number in the array.");
+        if (nums.some((n) => !Number.isFinite(n))) throw new Error("Array contains an invalid number.");
+        // Keep it forgiving: sort if user didn't.
+        nums.sort((a, b) => a - b);
+        return nums;
+      }
+
+      function floorVal(arr, k) {
+        let lo = 0, hi = arr.length - 1, ans = -1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (arr[mid] <= k) {
+            ans = arr[mid];
+            lo = mid + 1;
+          } else {
+            hi = mid - 1;
+          }
+        }
+        return ans;
+      }
+
+      function ceilVal(arr, k) {
+        let lo = 0, hi = arr.length - 1, ans = -1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (arr[mid] >= k) {
+            ans = arr[mid];
+            hi = mid - 1;
+          } else {
+            lo = mid + 1;
+          }
+        }
+        return ans;
+      }
+
+      function setError(msg) {
+        if (!msg) {
+          errorEl.classList.add("d-none");
+          errorEl.textContent = "";
+          return;
+        }
+        errorEl.textContent = msg;
+        errorEl.classList.remove("d-none");
+      }
+
+      function run() {
+        try {
+          setError("");
+          const k = Number(kInput.value);
+          if (!Number.isFinite(k)) throw new Error("Please enter a valid value for K.");
+          const arr = parseArr(arrInput.value);
+          const f = floorVal(arr, k);
+          const c = ceilVal(arr, k);
+          resultEl.textContent = `${f} ${c}`;
+        } catch (e) {
+          resultEl.textContent = "-1 -1";
+          setError(e && e.message ? e.message : "Invalid input.");
+        }
+      }
+
+      runBtn.addEventListener("click", run);
+      kInput.addEventListener("keydown", (e) => (e.key === "Enter" ? run() : null));
+      arrInput.addEventListener("keydown", (e) => (e.key === "Enter" ? run() : null));
+    })();
+  </script>
+</body>
+</html>

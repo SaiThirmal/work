@@ -1,0 +1,71 @@
+.fc-page {
+  background: radial-gradient(1200px 500px at 10% 0%, rgba(13, 110, 253, 0.10), transparent 60%),
+              radial-gradient(900px 500px at 90% 20%, rgba(25, 135, 84, 0.10), transparent 55%),
+              #f9fafb;
+}
+
+.fc-hero {
+  background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.85) 100%);
+}
+
+.fc-badge {
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.fc-hero-card {
+  min-width: 280px;
+}
+
+.fc-callout {
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 12px;
+  padding: 14px 14px;
+  background: #fff;
+}
+
+.fc-callout-floor {
+  border-left: 4px solid rgba(25, 135, 84, 0.8);
+}
+
+.fc-callout-ceil {
+  border-left: 4px solid rgba(13, 110, 253, 0.8);
+}
+
+.fc-example {
+  background: rgba(248, 249, 250, 0.65);
+  border-radius: 14px;
+}
+
+.fc-code-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(33, 37, 41, 0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.fc-code {
+  margin: 0;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #0b1220;
+  color: #e9eefc;
+  overflow: auto;
+}
+
+.fc-code code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-page * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
